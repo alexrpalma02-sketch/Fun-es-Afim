@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funções afim: do objeto à reta</title>
+<meta name="description" content="Aplicação interativa para aprender o que é uma função e a função afim f(x) = ax + b. 3.º ciclo, Matemática.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EEF3F8;--ink:#17233B;--blue:#1F5FD6;--red:#E4472F;--line:#C9D6E6;--ok:#17803D;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
+header{max-width:980px;margin:0 auto;padding:40px 24px 8px}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 8px}
+h2{font-size:1.5rem;margin:0 0 6px}
+p{margin:.4em 0 .8em;max-width:62ch}
+.sheet{position:relative;max-width:980px;margin:24px auto;padding:28px 32px 32px 72px;background:#fff;border:1px solid var(--line)}
+.sheet::before{content:"";position:absolute;left:48px;top:0;bottom:0;width:2px;background:var(--red);opacity:.7}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:780px){.sheet{padding:22px 16px 24px 30px;margin:16px 0}.sheet::before{left:16px}.cols{grid-template-columns:1fr}}
+svg.gr{display:block;width:100%;max-width:420px;background:#fff;border:2px solid var(--ink)}
+.g{stroke:var(--line);stroke-width:1}.ax{stroke:var(--ink);stroke-width:2}
+.t{font-size:11px;fill:#51617c}
+.ln{stroke:var(--blue);stroke-width:3.5}.pt{fill:var(--red)}.tg{fill:none;stroke:var(--red);stroke-width:3}
+.st{stroke:var(--red);stroke-width:3}.sd{stroke:var(--red);stroke-width:2;stroke-dasharray:5 4}.sl{font-size:13px;font-weight:700;fill:var(--red)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.box{border:2px solid var(--ink);padding:8px 14px;text-align:center;min-width:92px;line-height:1.3}
+.box small{display:block;color:#51617c}
+.mach{background:var(--ink);color:#fff;padding:14px 18px}.mach small{color:#cfd8e8}
+.arr{font-size:1.6rem}
+.calc{font-size:1.15rem;font-weight:700;background:#F3F7FD;border-left:4px solid var(--blue);padding:8px 12px}
+label{display:block;font-weight:700;margin:12px 0 2px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number],input[type=text]{font:inherit;padding:6px 10px;border:2px solid var(--ink);width:7em}
+button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;margin:6px 8px 6px 0}
+button.o{background:#fff;color:var(--ink)}
+button:hover{filter:brightness(1.25)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;margin:10px 0}td,th{border:1.5px solid var(--ink);padding:5px 12px;text-align:center;min-width:46px}th{background:#F3F7FD}
+.fb{min-height:1.6em;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}
+ul.rd{padding-left:20px;max-width:56ch}ul.rd li{margin:6px 0}
+.pairs{font-size:1.3rem;font-weight:700;display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.pairs span{border:2px solid var(--ink);padding:4px 12px}
+.sc{float:right;font-weight:700;color:var(--ok)}
+footer{max-width:980px;margin:0 auto;padding:8px 24px 40px;color:#51617c;font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){.calc{transition:background .3s}}
+</style>
+</head>
+<body>
+<header>
+<h1>Funções afim</h1>
+<p>Antes da reta, a ideia. Uma função é uma regra que, a cada objeto, faz corresponder uma só imagem. Experimenta, mexe, e vê o que acontece.</p>
+</header>
+
+<section class="sheet" aria-labelledby="h1">
+<h2 id="h1">1. A máquina de funções</h2>
+<p>Põe um número na máquina. Ela aplica sempre a mesma regra e devolve outro número. Esta máquina é <b>f(x) = 2x + 1</b>.</p>
+<div class="cols"><div>
+<label for="sx">Escolhe o objeto x: <output id="sxo">0</output></label>
+<input type="range" id="sx" min="-5" max="5" step="1" value="0">
+<div class="mrow">
+<div class="box"><small>objeto</small><b id="mx">x = 0</b></div><span class="arr" aria-hidden="true">→</span>
+<div class="box mach"><small>multiplica por 2</small>e soma 1</div><span class="arr" aria-hidden="true">→</span>
+<div class="box"><small>imagem</small><b id="my">1</b></div></div>
+<p class="calc" id="mc" aria-live="polite"></p>
+<button id="sv">Guardar na tabela</button><button class="o" id="cl">Limpar</button>
+<table id="tb" aria-label="Tabela de objetos e imagens"></table>
+<label><input type="checkbox" id="join"> Unir os pontos com uma linha</label>
+<p class="fb" id="n1" aria-live="polite"></p>
+</div>
+<svg class="gr" id="g1" viewBox="0 0 400 400" role="img" aria-label="Gráfico com os pontos guardados"></svg></div>
+</section>
+
+<section class="sheet" aria-labelledby="h2">
+<h2 id="h2">2. Isto é uma função?</h2>
+<p>Pergunta-te só uma coisa: <b>algum objeto tem duas imagens?</b> Se sim, não é função. Repetir a mesma imagem para objetos diferentes não é problema.</p>
+<span class="sc" id="sq"></span>
+<div class="pairs" id="pq"></div>
+<button id="yes">Sim, é função</button><button id="no">Não é função</button><button class="o" id="nx" hidden>Seguinte</button>
+<p class="fb" id="fq" aria-live="polite"></p>
+</section>
+
+<section class="sheet" aria-labelledby="h3">
+<h2 id="h3">3. A função afim f(x) = ax + b</h2>
+<p>Duas letras mandam na reta. Mexe nelas e lê o que cada uma faz.</p>
+<div class="cols"><div>
+<label for="a">a (declive): <output id="ao"></output></label><input type="range" id="a" min="-5" max="5" step="0.5" value="2">
+<label for="b">b (ordenada na origem): <output id="bo"></output></label><input type="range" id="b" min="-5" max="5" step="0.5" value="1">
+<label><input type="checkbox" id="stp" checked> Mostrar o degrau (1 para a direita)</label>
+<p class="calc" id="fm"></p>
+<ul class="rd" id="rd" aria-live="polite"></ul>
+</div>
+<svg class="gr" id="g3" viewBox="0 0 400 400" role="img" aria-label="Gráfico da função afim"></svg></div>
+</section>
+
+<section class="sheet" aria-labelledby="h4">
+<h2 id="h4">4. Treino</h2><span class="sc" id="st"></span>
+<div class="cols"><div>
+<p><b>Acerta na reta.</b> Ajusta a e b para a reta passar pelas duas marcas vermelhas.</p>
+<p class="calc" id="tp"></p>
+<label for="cA">a: <output id="cAo">0</output></label><input type="range" id="cA" min="-4" max="4" step="1" value="0">
+<label for="cB">b: <output id="cBo">0</output></label><input type="range" id="cB" min="-5" max="5" step="1" value="0">
+<button id="ck">Verificar</button><button class="o" id="nw">Outra reta</button>
+<p class="fb" id="fc" aria-live="polite"></p></div>
+<svg class="gr" id="g4" viewBox="0 0 400 400" role="img" aria-label="Gráfico do desafio"></svg></div>
+<hr style="border:0;border-top:1.5px solid var(--line);margin:26px 0">
+<p><b>Calcula.</b> <span id="cq"></span></p>
+<label for="ca">Resposta:</label><input type="text" id="ca" inputmode="decimal" autocomplete="off">
+<button id="cc">Verificar</button><button class="o" id="cn">Outro cálculo</button>
+<p class="fb" id="fa" aria-live="polite"></p>
+</section>
+
+<footer>Matemática, 3.º ciclo. Funciona sem internet depois de aberta (só a fonte é opcional).</footer>
+
+<script>
+const $=s=>document.querySelector(s),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',').replace('-','−');
+const P=n=>n<0?'('+fmt(n)+')':fmt(n);
+const expr=(a,b)=>{let s=a===0?'':a===1?'x':a===-1?'−x':fmt(a)+'x';
+ if(a===0)return fmt(b);return s+(b>0?' + '+fmt(b):b<0?' − '+fmt(-b):'')};
+const fb=(el,t,ok)=>{el.textContent=t;el.className='fb '+(ok===undefined?'':ok?'ok':'bad')};
+
+function graph(svg,o){
+ const S=400/12,X=x=>200+x*S,Y=y=>200-y*S;let h='';
+ for(let i=-6;i<=6;i++){
+  h+=`<line class="g" x1="${X(i)}" y1="0" x2="${X(i)}" y2="400"/><line class="g" x1="0" y1="${Y(i)}" x2="400" y2="${Y(i)}"/>`;
+  if(i&&i%2==0)h+=`<text class="t" x="${X(i)}" y="${Y(0)+15}" text-anchor="middle">${fmt(i)}</text><text class="t" x="${X(0)-6}" y="${Y(i)+4}" text-anchor="end">${fmt(i)}</text>`}
+ h+=`<line class="ax" x1="0" y1="200" x2="400" y2="200"/><line class="ax" x1="200" y1="0" x2="200" y2="400"/><text class="t" x="390" y="192">x</text><text class="t" x="208" y="12">y</text>`;
+ if(o.line){const{a,b}=o.line;h+=`<line class="ln" x1="${X(-7)}" y1="${Y(-7*a+b)}" x2="${X(7)}" y2="${Y(7*a+b)}"/>`;
+  if(o.step)h+=`<line class="sd" x1="${X(0)}" y1="${Y(b)}" x2="${X(1)}" y2="${Y(b)}"/><line class="st" x1="${X(1)}" y1="${Y(b)}" x2="${X(1)}" y2="${Y(b+a)}"/><text class="sl" x="${X(.5)}" y="${Y(b)+(a>=0?16:-8)}" text-anchor="middle">+1</text><text class="sl" x="${X(1)+8}" y="${Y(b+a/2)+4}">${a>0?'+':''}${fmt(a)}</text>`}
+ (o.tg||[]).forEach(p=>h+=`<circle class="tg" cx="${X(p[0])}" cy="${Y(p[1])}" r="9"/><circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="3"/>`);
+ (o.pts||[]).forEach(p=>h+=`<circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5"/>`);
+ svg.innerHTML=h}
+
+/* 1. Máquina */
+let pts=[];
+function m1(){const x=+$('#sx').value,y=2*x+1;
+ $('#sxo').textContent=fmt(x);$('#mx').textContent='x = '+fmt(x);$('#my').textContent=fmt(y);
+ $('#mc').textContent=`f(${fmt(x)}) = 2 × ${P(x)} + 1 = ${fmt(y)}`}
+function d1(){const j=$('#join').checked&&pts.length>1;
+ $('#tb').innerHTML=pts.length?`<tr><th>x</th>${pts.map(p=>`<td>${fmt(p[0])}</td>`).join('')}</tr><tr><th>f(x)</th>${pts.map(p=>`<td>${fmt(p[1])}</td>`).join('')}</tr>`:'';
+ graph($('#g1'),{pts,line:j?{a:2,b:1}:null});
+ fb($('#n1'),!pts.length?'Guarda alguns pontos para os veres no gráfico.':j&&pts.length>=3?'Os pontos ficam todos alinhados: o gráfico de uma função afim é uma reta.':`Tens ${pts.length} ponto${pts.length>1?'s':''}. Cada objeto x tem uma só imagem f(x).`)}
+$('#sx').oninput=m1;
+$('#sv').onclick=()=>{const x=+$('#sx').value;if(!pts.some(p=>p[0]===x))pts.push([x,2*x+1]);pts.sort((u,v)=>u[0]-v[0]);d1()};
+$('#cl').onclick=()=>{pts=[];d1()};$('#join').onchange=d1;m1();d1();
+
+/* 2. É função? */
+const Q=[[[1,2],[2,4],[3,6]],[[1,2],[1,5],[2,3]],[[1,3],[2,3],[3,3]],[[0,1],[2,5],[2,-1]],[[-1,4],[0,4],[1,4],[2,4]],[[3,1],[4,2],[3,5]]];
+const QE=q=>{const m={};for(const[x,y]of q){(m[x]=m[x]||[]).push(y)}
+ const bad=Object.keys(m).find(k=>new Set(m[k]).size>1);
+ return bad===undefined?[true,'Cada objeto tem uma só imagem. Objetos diferentes podem partilhar a mesma imagem.']:[false,`O objeto ${fmt(+bad)} tem duas imagens: ${[...new Set(m[bad])].map(fmt).join(' e ')}.`]};
+let qi=0,qs=0,qd=false;
+function showQ(){const q=Q[qi];qd=false;$('#pq').innerHTML=q.map(p=>`<span>${fmt(p[0])} → ${fmt(p[1])}</span>`).join('');
+ $('#sq').textContent=`Certas: ${qs}/${Q.length}`;fb($('#fq'),'');$('#nx').hidden=true;$('#yes').disabled=$('#no').disabled=false}
+function ansQ(v){if(qd)return;qd=true;const[t,why]=QE(Q[qi]);const ok=v===t;if(ok)qs++;
+ fb($('#fq'),(ok?'Certo. ':'Ainda não. ')+(t?'É função. ':'Não é função. ')+why,ok);$('#sq').textContent=`Certas: ${qs}/${Q.length}`;
+ $('#yes').disabled=$('#no').disabled=true;$('#nx').hidden=false;$('#nx').textContent=qi<Q.length-1?'Seguinte':'Recomeçar'}
+$('#yes').onclick=()=>ansQ(true);$('#no').onclick=()=>ansQ(false);
+$('#nx').onclick=()=>{if(qi<Q.length-1)qi++;else{qi=0;qs=0}showQ()};showQ();
+
+/* 3. Explorar a reta */
+function d3(){const a=+$('#a').value,b=+$('#b').value;
+ $('#ao').textContent=fmt(a);$('#bo').textContent=fmt(b);
+ $('#fm').textContent='f(x) = '+expr(a,b);
+ const L=[];
+ L.push(a>0?`<b>a = ${fmt(a)}</b> é positivo: a reta <b>sobe</b>. Por cada 1 que andas para a direita, y sobe ${fmt(a)}. A função é crescente.`
+  :a<0?`<b>a = ${fmt(a)}</b> é negativo: a reta <b>desce</b>. Por cada 1 que andas para a direita, y desce ${fmt(-a)}. A função é decrescente.`
+  :`<b>a = 0</b>: a reta é horizontal. y nunca muda e a função é constante.`);
+ L.push(`<b>b = ${fmt(b)}</b>: a reta corta o eixo dos yy no ponto (0, ${fmt(b)}). É a imagem de 0, porque f(0) = ${fmt(b)}.`);
+ L.push(a!==0?`Zero da função: f(x) = 0 quando x = ${fmt(-b/a)}. É onde a reta corta o eixo dos xx.`:b===0?'Todos os x são zeros desta função.':'Esta reta nunca corta o eixo dos xx: não tem zeros.');
+ if(b===0&&a!==0)L.push('Como b = 0, esta é uma <b>função linear</b>: y é diretamente proporcional a x e a reta passa na origem.');
+ $('#rd').innerHTML=L.map(t=>`<li>${t}</li>`).join('');
+ graph($('#g3'),{line:{a,b},step:$('#stp').checked})}
+['a','b','stp'].forEach(i=>$('#'+i).oninput=d3);d3();
+
+/* 4. Treino */
+let T,streak=0,C;
+function dC(){const a=+$('#cA').value,b=+$('#cB').value;$('#cAo').textContent=fmt(a);$('#cBo').textContent=fmt(b);
+ graph($('#g4'),{line:{a,b},tg:T.p})}
+function newT(){do{T={a:r(-2,2),b:r(-3,3)}}while(!T.a&&!T.b);
+ T.p=[[-1,-T.a+T.b],[1,T.a+T.b]];$('#cA').value=0;$('#cB').value=0;
+ $('#tp').textContent=`Marcas em (−1; ${fmt(T.p[0][1])}) e (1; ${fmt(T.p[1][1])})`;fb($('#fc'),'');dC()}
+$('#cA').oninput=$('#cB').oninput=dC;$('#nw').onclick=newT;
+$('#ck').onclick=()=>{const a=+$('#cA').value,b=+$('#cB').value;
+ if(a===T.a&&b===T.b){streak++;fb($('#fc'),`Certo! A reta é f(x) = ${expr(a,b)}. Passa nas duas marcas.`,true)}
+ else{streak=0;fb($('#fc'),a!==T.a?'Ainda não. Repara no declive: de x = −1 para x = 1, quanto muda y? Dividindo por 2 obténs a.':'Já tens o declive certo. Agora vê onde a reta corta o eixo dos yy: esse valor é b.',false)}
+ $('#st').textContent=streak?`Seguidas: ${streak}`:''};
+function newC(){C={a:r(-4,4)||3,b:r(-5,5),k:r(-5,5)};
+ $('#cq').textContent=`Se f(x) = ${expr(C.a,C.b)}, quanto é f(${fmt(C.k)})?`;$('#ca').value='';fb($('#fa'),'')}
+$('#cc').onclick=()=>{const v=parseFloat($('#ca').value.replace('−','-').replace(',','.')),y=C.a*C.k+C.b;
+ if(v===y)fb($('#fa'),'Certo!',true);
+ else fb($('#fa'),`Ainda não. Substitui x por ${fmt(C.k)}: f(${fmt(C.k)}) = ${P(C.a)} × ${P(C.k)} + ${P(C.b)} = ${fmt(y)}.`,false)};
+$('#cn').onclick=newC;$('#ca').onkeydown=e=>{if(e.key==='Enter')$('#cc').click()};
+newT();newC();
+</script>
+</body>
+</html>
